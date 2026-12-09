@@ -1,0 +1,18 @@
+.taskList {
+    display: flex;
+    flex-direction: column;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.taskList>.taskItem+.taskItem {
+    border-top: 1px solid var(--border);
+}
+
+.taskList>p {
+    padding: 24px;
+    text-align: center;
+    color: var(--muted);
+}

@@ -1,0 +1,4 @@
+.summaryCard { min-width: 0; min-height: 133px; padding: 20px; border: 1px solid var(--border); border-radius: 12px; background: white; display: flex; flex-direction: column; gap: 10px; }
+.summaryCard h3 { font-size: 14px; color: var(--muted); font-weight: 500; }
+.summaryCard p:first-of-type { font-size: 32px; font-weight: 700; }
+.summaryCard p:last-of-type { font-size: 12px; color: var(--muted); line-height: 1.5; }
