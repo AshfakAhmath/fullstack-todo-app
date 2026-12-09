@@ -2,7 +2,7 @@ import EmptyTask from "../EmptyTask/EmptyTask";
 import TaskItem from "../TaskItem/TaskItem";
 import "./TaskList.css";
 
-function TaskList({ tasks, toggleTask, deleteTask }) {
+function TaskList({ tasks, toggleTask, deleteTask, editTask }) {
   const taskArray = tasks.map((task) => (
     <TaskItem
       key={task.id}
@@ -12,6 +12,7 @@ function TaskList({ tasks, toggleTask, deleteTask }) {
       status={task.isComplete}
       toggleTask={toggleTask}
       deleteTask={deleteTask}
+      editTask={editTask}
     />
   ));
   return (

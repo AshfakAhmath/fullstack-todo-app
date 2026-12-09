@@ -51,7 +51,6 @@ function App() {
   function deleteTask(id) {
     setTasks((prevTasks) => prevTasks.filter((task) => task.id !== id));
   }
-  
 
   function newTask(title, description) {
     setTasks((prevTasks) => [
@@ -64,7 +63,17 @@ function App() {
       },
     ]);
   }
-  
+
+  function editTask(title, description, id) {
+    setTasks((prevTasks) =>
+      prevTasks.map((task) =>
+        task.id === id
+          ? { ...task, title: title, description: description }
+          : task,
+      ),
+    );
+  }
+
   return (
     <div className="app">
       <Sidebar />
@@ -73,6 +82,7 @@ function App() {
         toggleTask={toggleTask}
         deleteTask={deleteTask}
         newTask={newTask}
+        editTask={editTask}
       />
     </div>
   );
