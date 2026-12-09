@@ -1,73 +1,380 @@
-# Spring Boot learning project
+# Taskflow – Full-Stack Todo Application
 
-A Java 25 Spring Boot backend for practising REST APIs, Spring Data JPA, PostgreSQL configuration, validation, pagination, OpenAPI documentation, and HTTP Basic authentication. A React Native client is planned.
+Taskflow is a full-stack task management application built using React, Spring Boot and PostgreSQL.
 
-## Implemented API
+This project is part of my full-stack software engineering learning journey, focusing on frontend development, REST API design, database management, authentication and practical software engineering principles.
 
-| Method and route | Behaviour |
-|---|---|
-| `GET /hello` | Returns a greeting. |
-| `POST /api/v1/todo/create` | Saves a valid Todo and returns HTTP 201. |
-| `GET /api/v1/todo/{id}` | Returns a Todo with HTTP 200; the handler catches runtime exceptions and returns an empty 404. |
-| `GET /api/v1/todo` | Returns all Todos as a JSON array. |
-| `GET /api/v1/todo/page?page=0&size=20` | Returns a Spring Data `Page<Todo>`; both query parameters are required and page numbers start at zero. |
-| `PUT /api/v1/todo/{id}` | Validates the request, loads the existing Todo using the path ID, copies title/description/completion, and returns HTTP 200. A body ID does not select or change the stored record. |
-| `DELETE /api/v1/todo/{id}` | Loads and deletes the Todo; success returns HTTP 200 with an empty body. |
+## Technology Stack
 
-Both `title` and `description` must contain non-whitespace text. `@NotBlank` defines the constraints and `@Valid` triggers request validation for create and update. Invalid bodies receive HTTP 400 before persistence.
+### Frontend
 
-The entity uses Lombok `@Data`. Maven explicitly registers its annotation processor, and Spring Boot manages its version and the SLF4J logging API version. After changing annotation-processor settings, run `.\mvnw.cmd clean test` once to discard stale compiled classes.
+- React
+- JavaScript
+- Vite
+- CSS
+- Nano ID
+- npm
 
-## Run locally on Windows
+### Backend
 
-Use a JDK compatible with the Java 25 build target. Start the application through `HelloWorldApplication`. Controllers, services, and repositories are organized into their corresponding packages beneath the application package. The unused standalone `Main` exercise has been removed.
+- Java 25
+- Spring Boot
+- Spring Web
+- Spring Data JPA
+- Spring Security
+- JWT Authentication
+- Hibernate
+- Lombok
+- Jakarta Bean Validation
+- SpringDoc OpenAPI
+- Maven
+
+### Database
+
+- PostgreSQL – Application database
+- H2 – Automated testing
+
+### Development Tools
+
+- Git and GitHub
+- IntelliJ IDEA
+- Visual Studio Code
+- Swagger UI
+- Postman
+
+## Project Structure
+
+```text
+fullstack-todo-app/
+├── backend/
+│   ├── .mvn/
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/
+│   │   │   └── resources/
+│   │   └── test/
+│   ├── pom.xml
+│   ├── mvnw
+│   └── mvnw.cmd
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── Dashboard/
+│   │   │   ├── EmptyTask/
+│   │   │   ├── Header/
+│   │   │   ├── Sidebar/
+│   │   │   ├── SummaryCard/
+│   │   │   ├── TaskFilter/
+│   │   │   ├── TaskItem/
+│   │   │   ├── TaskList/
+│   │   │   └── TaskSummary/
+│   │   ├── App.jsx
+│   │   ├── index.css
+│   │   └── main.jsx
+│   ├── package.json
+│   ├── package-lock.json
+│   └── vite.config.js
+│
+├── .gitignore
+├── .gitattributes
+└── README.md
+```
+
+The project follows a monorepo structure, maintaining the frontend and backend independently within the same Git repository.
+
+## System Architecture
+
+```text
+React Frontend
+      |
+      | REST API / JSON (Planned Integration)
+      |
+Spring Boot Backend
+      |
+      ├── Controller Layer
+      ├── Service Layer
+      ├── Repository Layer
+      └── Spring Security / JWT
+      |
+PostgreSQL Database
+```
+
+The frontend and backend are currently maintained as separate applications. Full API integration is planned.
+
+## Features
+
+### Frontend
+
+- [x] Component-based dashboard
+- [x] Sidebar navigation UI
+- [x] Reusable React components
+- [x] Dynamic task rendering
+- [x] Task completion and pending status
+- [x] Dynamic task summary counts
+- [x] Delete task functionality
+- [x] Empty state UI
+- [x] Controlled checkbox inputs
+- [ ] Create new tasks
+- [ ] Edit existing tasks
+- [ ] Search tasks
+- [ ] Filter tasks
+- [ ] Authentication interface
+- [ ] Backend API integration
+- [ ] Loading and error handling
+- [ ] Responsive design improvements
+
+### Backend
+
+- [x] REST API development
+- [x] CRUD operations
+- [x] PostgreSQL integration
+- [x] Spring Data JPA and Hibernate
+- [x] Request validation
+- [x] Pagination
+- [x] Swagger and OpenAPI documentation
+- [x] Spring Security configuration
+- [x] JWT authentication implementation
+- [x] Automated test infrastructure
+- [ ] Improved exception handling
+- [ ] Request and response DTOs
+- [ ] Consistent API response structure
+- [ ] Review account management and task ownership
+- [ ] Production-ready security configuration
+- [ ] Database migrations
+
+## API Endpoints
+
+### Todo Management
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/hello` | Returns a greeting |
+| POST | `/api/v1/todo/create` | Creates a new task |
+| GET | `/api/v1/todo` | Retrieves all tasks |
+| GET | `/api/v1/todo/{id}` | Retrieves a task by ID |
+| GET | `/api/v1/todo/page?page=0&size=20` | Retrieves paginated tasks |
+| PUT | `/api/v1/todo/{id}` | Updates an existing task |
+| DELETE | `/api/v1/todo/{id}` | Deletes a task |
+
+The Todo title and description must contain non-whitespace text. Request validation is implemented using `@NotBlank` and `@Valid`.
+
+Pagination uses zero-based page numbering.
+
+Authentication-related endpoints and requirements are defined in the backend authentication controller and security configuration.
+
+## Getting Started
+
+### Prerequisites
+
+Make sure the following tools are installed:
+
+- JDK compatible with Java 25
+- Node.js and npm
+- PostgreSQL
+- Git
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/AshfakAhmath/fullstack-todo-app.git
+cd fullstack-todo-app
+```
+
+### 2. Configure the Database
+
+Create a PostgreSQL database named `todo`, or use another database name and configure the database URL accordingly.
+
+Database connection settings can be supplied through environment variables or a local configuration file.
+
+Create the following file if required:
+
+```text
+backend/src/main/resources/application-local.properties
+```
+
+Example database configuration:
+
+```properties
+DB_URL=jdbc:postgresql://localhost:5432/todo
+DB_USERNAME=postgres
+DB_PASSWORD=your_database_password
+```
+
+Configure authentication credentials and JWT-related settings according to the backend configuration.
+
+The local configuration file is excluded from Git.
+
+Never commit real database passwords, authentication credentials, JWT secrets or other sensitive configuration values.
+
+Hibernate uses automatic schema updates for the current learning environment. Production database migrations are planned for future development.
+
+### 3. Run the Backend
+
+From the repository root, open a terminal:
 
 ```powershell
-.\mvnw.cmd test
+cd backend
 .\mvnw.cmd spring-boot:run
 ```
 
-The application listens on port 8090. Normal runs use PostgreSQL. Supply `DB_URL`, `DB_USERNAME`, and `DB_PASSWORD` through environment variables or the ignored `src/main/resources/application-local.properties` file. `DB_USERNAME` defaults to `postgres` when no value is supplied.
+The backend application runs at:
 
-The optional local file uses property keys named `DB_URL`, `DB_USERNAME`, and `DB_PASSWORD`. Values previously configured locally are preserved there. Environment variables take precedence over those local values. Keep passwords out of tracked files, logs, screenshots, and commits.
-
-The configured PostgreSQL database must already exist. Hibernate uses `ddl-auto=update` for this learning setup; versioned schema migrations and production configuration are future work. SQL logging is enabled for development. H2 remains available for automated tests and is not the normal runtime datasource.
-
-## API documentation
-
-The springdoc Web MVC UI starter provides:
-
-- OpenAPI JSON: `http://localhost:8090/v3/api-docs`
-- Swagger UI: `http://localhost:8090/swagger-ui/index.html`
-
-Swagger's request actions call the API and can change data. Use a development database.
-
-The read-one operation documents HTTP 200 and 404 responses, and the Todo title schema includes an example value. These annotations describe the API; controller and service code still determine its behaviour.
-
-## HTTP Basic authentication
-
-`SecurityConfig` requires authentication for every request, including Todo routes, `/hello`, OpenAPI JSON, and Swagger UI. Supply your local API account through HTTP Basic authentication. Its settings use `APP_USERNAME` (default `admin`) and `APP_PASSWORD` from environment variables or the ignored local properties file. Your existing API account values are preserved locally; no runtime password is tracked.
-
-The API account is separate from the PostgreSQL account configured by `DB_USERNAME` and `DB_PASSWORD`. This learning setup uses Spring Boot's configured in-memory user; registration, database-backed accounts, and per-user task ownership are not implemented.
-
-The current filter chain explicitly disables CSRF protection. This is the course's current configuration, not a complete browser or production security design. Review CSRF and session behaviour for the chosen client, and use HTTPS before sending Basic credentials beyond local development. Base64 encoding of Basic credentials is not encryption.
-
-For a local account still named `admin`, this command prompts for its API password rather than storing the password in command history:
-
-```powershell
-curl.exe --user admin http://localhost:8090/api/v1/todo
+```text
+http://localhost:8090
 ```
 
-## Verification and remaining work
+### 4. Run the Frontend
 
-Tests use dedicated H2 settings and public test-only authentication fixtures under `src/test/resources`, so they do not require real credentials or modify a personal database. They cover context startup, authenticated HTTP CRUD, updates selected by path ID even when the body ID conflicts, pagination, validation failures, generated API documentation, and HTTP 401 for missing/incorrect credentials. Security filters remain enabled in the tests.
+From the repository root, open a separate terminal:
 
-The current API is still a learning implementation:
+```bash
+cd frontend
+npm ci
+npm run dev
+```
 
-- Updates still accept an entity-shaped body; request/response DTOs remain future work. The service now loads the path ID first, so updates do not intentionally create records for missing IDs.
-- The GET handler treats every runtime exception as not found. Missing update/delete records need a deliberate, shared error contract.
-- Pagination has no documented maximum size, default values, deterministic sort, or dedicated invalid-range handling.
-- Pagination currently exposes the framework's page JSON representation; a stable response DTO is future work.
-- Request/response DTOs, length constraints, migrations, account registration, and task ownership remain future work.
+The frontend normally runs at:
 
-The earlier `/get` and `TodoId` query-parameter demo handlers have been removed. Build output, IDE files, and local credentials are excluded from Git.
+```text
+http://localhost:5173
+```
+
+Use the URL displayed by Vite if the default port is unavailable.
+
+The frontend currently uses local React state and sample task data. It does not yet communicate with the Spring Boot API.
+
+## API Documentation
+
+Swagger UI and OpenAPI are available through SpringDoc.
+
+| Resource | URL |
+|---|---|
+| Swagger UI | http://localhost:8090/swagger-ui/index.html |
+| OpenAPI JSON | http://localhost:8090/v3/api-docs |
+
+Access to these resources depends on the current Spring Security configuration.
+
+## Authentication and Security
+
+The backend contains Spring Security configuration, authentication controllers, JWT utilities and a JWT filter.
+
+Security-related functionality is being developed as part of the learning process.
+
+Important security considerations:
+
+- Keep credentials and JWT secrets outside version control.
+- Use HTTPS in production.
+- Review authentication and authorization rules before deployment.
+- Configure CORS appropriately during frontend integration.
+- Review token handling, session behaviour and CSRF protection.
+- Verify that users can access only authorized resources.
+
+The current implementation is intended for learning and local development rather than production use.
+
+## Testing and Build Verification
+
+### Backend
+
+Run automated tests:
+
+```powershell
+cd backend
+.\mvnw.cmd clean test
+```
+
+Compile the backend:
+
+```powershell
+.\mvnw.cmd compile
+```
+
+The backend includes application context and API integration tests. Test configuration uses H2 and dedicated test settings.
+
+### Frontend
+
+Build the frontend:
+
+```bash
+cd frontend
+npm ci
+npm run build
+```
+
+Run ESLint:
+
+```bash
+npm run lint
+```
+
+Frontend functionality is currently verified through manual testing and code review.
+
+## Software Engineering Practices
+
+This project follows an incremental development approach:
+
+1. Requirement analysis
+2. Component and architecture planning
+3. Project setup
+4. Static UI development
+5. Dynamic data rendering
+6. State management
+7. Feature implementation
+8. Code review and refactoring
+9. Testing
+10. Backend integration
+
+Git feature branches and pull requests are used to maintain an organized development workflow.
+
+## Learning Objectives
+
+### Frontend Development
+
+- React component architecture
+- Props and component communication
+- State management
+- Controlled components
+- Conditional rendering
+- Immutable state updates
+- Form handling
+- REST API integration
+
+### Backend Development
+
+- Layered application architecture
+- Dependency injection
+- RESTful API design
+- Object-relational mapping
+- Database relationships
+- Request validation
+- Exception handling
+- Authentication and authorization
+- Automated testing
+
+### Software Engineering
+
+- Independent problem-solving
+- Clean and maintainable code
+- Version control
+- Code review
+- Debugging
+- Incremental feature development
+
+## Development Status
+
+**Currently under active development.**
+
+The backend was initially developed while learning Spring Boot through a guided course. The React frontend is being developed independently through feature-based implementation, code review and refactoring.
+
+The next major milestone is completing the frontend task management functionality and integrating it with the Spring Boot REST API.
+
+## Author
+
+**Ashfak Ahmath**
+
+Information Technology and Management Undergraduate  
+University of Moratuwa, Sri Lanka
+
+Aspiring Java Full-Stack Software Engineer
+
+GitHub: [AshfakAhmath](https://github.com/AshfakAhmath)
