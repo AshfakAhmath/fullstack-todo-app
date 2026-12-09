@@ -49,3 +49,7 @@ src/main/resources/application-local.yaml
 *.mv.db
 *.trace.db
 *.log
+
+# Backend local configuration
+**/application-local.properties
+**/target/
