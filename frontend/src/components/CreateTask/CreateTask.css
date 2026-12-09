@@ -1,0 +1,102 @@
+.createTask {
+    position: absolute;
+    top: 80px;
+    right: 0;
+    width: 400px;
+    max-width: calc(100vw - 32px);
+    padding: 24px;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    box-sizing: border-box;
+    z-index: 100;
+}
+
+.createTask h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #172033;
+    margin-bottom: 6px;
+}
+
+.createTask p {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 24px;
+}
+
+.createTask form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.createTask label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #334155;
+}
+
+.createTask input,
+.createTask textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.createTask textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.createTask input:focus,
+.createTask textarea:focus {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+.createTask .errorMessage {
+    font-size: 12px;
+    color: #dc2626;
+}
+
+.createTask .formActions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.createTask button {
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.createTask button[type="button"] {
+    background-color: white;
+    color: #475569;
+    border: 1px solid #d1d5db;
+}
+
+.createTask button[type="submit"] {
+    background-color: #4f46e5;
+    color: white;
+    border: none;
+}
+
+.createTask button[type="button"]:hover {
+    background-color: #f8fafc;
+}
+
+.createTask button[type="submit"]:hover {
+    background-color: #4338ca;
+}

@@ -1,10 +1,9 @@
-import React from "react";
 import CreateTask from "../CreateTask/CreateTask";
 import "./Header.css";
+import React from "react";
 
-function Header({ submitForm, titleError, descError }) {
+function Header({ newTask }) {
   const [addTask, setAddTask] = React.useState(false);
-
   return (
     <header>
       <div>
@@ -12,8 +11,8 @@ function Header({ submitForm, titleError, descError }) {
         <p>Organize your day, one task at a time.</p>
       </div>
 
-      <button onClick={() => setAddTask((prevState) => !prevState)}>+ New task</button>
-      {addTask && <CreateTask submitForm={submitForm} titleError={titleError} descError={descError}/>}
+      <button onClick={() => setAddTask(true)}>+ New task</button>
+      {addTask && <CreateTask newTask={newTask} setAddTask={setAddTask} />}
     </header>
   );
 }
