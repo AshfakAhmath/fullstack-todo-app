@@ -1,11 +1,11 @@
 import "./EmptyTask.css";
 
-function EmptyTask() {
+function EmptyTask({ icon, heading, desription }) {
   return (
     <div className="emptyTask">
-      <div className="emptyTaskIcon">📋</div>
-      <p>No tasks available</p>
-      <p>Your task list is empty.</p>
+      <div className="emptyTaskIcon">{icon}</div>
+      <p>{heading}</p>
+      <p>{desription}</p>
     </div>
   );
 }
