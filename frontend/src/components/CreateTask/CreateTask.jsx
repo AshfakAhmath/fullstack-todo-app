@@ -38,7 +38,7 @@ function CreateTask({ setAddTask, newTask }) {
           required
         />
 
-        {titleError && <div className="errorMessage">Title must be filled</div>}
+        {titleError && <div className="errorMessage">Title is required.</div>}
 
         <label htmlFor="task-description">Description</label>
 
@@ -50,7 +50,7 @@ function CreateTask({ setAddTask, newTask }) {
         />
 
         {descriptionError && (
-          <div className="errorMessage">Description must be filled</div>
+          <div className="errorMessage">Description is required.</div>
         )}
 
         <button type="button" onClick={() => setAddTask(false)}>

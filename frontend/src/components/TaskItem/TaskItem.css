@@ -5,6 +5,7 @@
     padding: 18px 20px;
     background: white;
     min-width: 0;
+    position: relative;
 }
 
 .taskItem:hover {

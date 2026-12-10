@@ -1,7 +1,15 @@
 import React from "react";
 import EditTask from "../EditTask/EditTask";
 import "./TaskItem.css";
-function TaskItem({ id, title, description, toggleTask, status, deleteTask, editTask }) {
+function TaskItem({
+  id,
+  title,
+  description,
+  toggleTask,
+  status,
+  deleteTask,
+  editTask,
+}) {
   const [openEdit, setOpenEdit] = React.useState(false);
   return (
     <div className="taskItem">
@@ -21,7 +29,16 @@ function TaskItem({ id, title, description, toggleTask, status, deleteTask, edit
         <button onClick={() => setOpenEdit(true)}>Edit</button>
         <button onClick={() => deleteTask(id)}>Delete</button>
       </div>
-      {openEdit && <EditTask id={id} editTask={editTask}/>}
+      {openEdit && (
+        <EditTask
+          id={id}
+          editTask={editTask}
+          status={status}
+          setOpenEdit={setOpenEdit}
+          title={title}
+          description={description}
+        />
+      )}
     </div>
   );
 }

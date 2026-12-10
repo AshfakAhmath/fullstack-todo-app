@@ -64,11 +64,16 @@ function App() {
     ]);
   }
 
-  function editTask(title, description, id) {
+  function editTask(title, description, id, isComplete) {
     setTasks((prevTasks) =>
       prevTasks.map((task) =>
         task.id === id
-          ? { ...task, title: title, description: description }
+          ? {
+              ...task,
+              title: title,
+              description: description,
+              isComplete: isComplete,
+            }
           : task,
       ),
     );

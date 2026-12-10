@@ -1,5 +1,7 @@
+import "./EditTask.css";
+
 import React from "react";
-function EditTask({ id, editTask }) {
+function EditTask({ id, editTask, setOpenEdit, title, description, status }) {
   const [titleError, setTitleError] = React.useState(false);
   const [descriptionError, setDescriptionError] = React.useState(false);
 
@@ -9,12 +11,14 @@ function EditTask({ id, editTask }) {
 
     const title = formData.get("title").trim();
     const description = formData.get("description").trim();
+    const isComplete = formData.get("checkbox") === "on";
 
     setTitleError(!title);
     setDescriptionError(!description);
 
     if (title && description) {
-      editTask(title, description, id);
+      editTask(title, description, id, isComplete);
+      setOpenEdit(false);
     }
   }
   return (
@@ -23,30 +27,28 @@ function EditTask({ id, editTask }) {
       <p>Update the details of your task.</p>
       <form onSubmit={handleEdit}>
         <label htmlFor="title">Task title</label>
-        <br />
-        <input type="text" placeholder="Build React components" name="title" />
-        <br />
+        <input type="text" defaultValue={title} name="title" />
         {titleError && (
-          <div className="errorMessage">Description must be filled</div>
+          <div className="errorMessage">Task title is required.</div>
         )}
-        <br />
         <label htmlFor="description">Description</label>
-        <br />
-        <input
-          type="text"
-          placeholder="Create reusable UI components"
-          name="description"
-        />
-        <br />
+
+        <input type="text" defaultValue={description} name="description" />
+
         {descriptionError && (
-          <div className="errorMessage">Description must be filled</div>
+          <div className="errorMessage">Description is required.</div>
         )}
-        <br />
-        <input type="checkbox" name="checkbox" id="" />
-        <label htmlFor="checkbox">Mark as completed</label>
-        <br />
-        <button type="button">Cancel</button>
-        <button type="submit">Save changes</button>
+        <div className="completionField">
+          <input type="checkbox" name="checkbox" defaultChecked={status} />
+          <label htmlFor="checkbox">Mark as completed</label>
+        </div>
+
+        <div className="formActions">
+          <button type="button" onClick={() => setOpenEdit(false)}>
+            Cancel
+          </button>
+          <button type="submit">Save changes</button>
+        </div>
       </form>
     </div>
   );

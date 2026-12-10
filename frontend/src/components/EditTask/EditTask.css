@@ -1,0 +1,117 @@
+.editTask {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: 400px;
+    max-height: 80vh;
+    padding: 24px;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    box-sizing: border-box;
+    z-index: 100;
+    overflow-y: auto;
+}
+
+.editTask h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #172033;
+    margin-bottom: 6px;
+}
+
+.editTask p {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 24px;
+}
+
+.editTask form  {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.editTask label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #334155;
+}
+
+.editTask input[type="text"],
+.editTask textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.editTask textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.editTask input[type="text"]:focus,
+.editTask textarea:focus {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+.editTask .completionField {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.editTask input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #4f46e5;
+    cursor: pointer;
+}
+
+.editTask .errorMessage {
+    font-size: 12px;
+    color: #dc2626;
+}
+
+.editTask .formActions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.editTask button {
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.editTask button[type="button"] {
+    background-color: white;
+    color: #475569;
+    border: 1px solid #d1d5db;
+}
+
+.editTask button[type="submit"] {
+    background-color: #4f46e5;
+    color: white;
+    border: none;
+}
+
+.editTask button[type="button"]:hover {
+    background-color: #f8fafc;
+}
+
+.editTask button[type="submit"]:hover {
+    background-color: #4338ca;
+}
