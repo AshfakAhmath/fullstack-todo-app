@@ -1,8 +1,60 @@
-.taskFilter { background: white; border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
-.taskFilter .searchContainer { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-.taskFilter input { flex: 1; min-width: 140px; width: 100%; border: 1px solid var(--border); border-radius: 8px; background: #f8fafc; padding: 12px 14px; color: #172033; font-size: 14px; }
-.taskFilter input::placeholder { color: var(--muted); }
-.taskFilter .filterContainer { display: flex; gap: 6px; flex-wrap: wrap; }
-.taskFilter button { background: #f1f5f9; color: #475569; border: 0; border-radius: 8px; padding: 10px 14px; font-size: 13px; font-weight: 500; }
-.taskFilter button:hover { background: #e2e8f0; }
-.taskFilter button.active, .taskFilter button[aria-pressed='true'] { color: white; background: var(--primary); }
+.taskFilter {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.taskFilter .searchContainer {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.taskFilter input {
+    flex: 1;
+    min-width: 140px;
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #f8fafc;
+    padding: 12px 14px;
+    color: #172033;
+    font-size: 14px;
+}
+
+.taskFilter input::placeholder {
+    color: var(--muted);
+}
+
+.taskFilter .filterContainer {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.taskFilter button {
+    background: #f1f5f9;
+    color: #475569;
+    border: 0;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.taskFilter button:hover {
+    background: #e2e8f0;
+}
+
+.taskFilter button.active,
+.taskFilter button[aria-pressed='true'] {
+    color: white;
+    background: var(--primary);
+}
+
+.filterContainer button.active {
+    background-color: #4f46e5;
+    color: white;
+}
