@@ -4,9 +4,7 @@ function TaskFilter({
   searchTask,
   handleClear,
   keyword,
-  handlePending,
-  handleAll,
-  handleCompleted,
+  handleStatus,
   selectedStatus,
 }) {
   return (
@@ -23,19 +21,19 @@ function TaskFilter({
 
         <div className="filterContainer">
           <button
-            onClick={handleAll}
+            onClick={() => handleStatus("all")}
             className={selectedStatus === "all" ? "active" : ""}
           >
             All
           </button>
           <button
-            onClick={handlePending}
+            onClick={() => handleStatus("pending")}
             className={selectedStatus === "pending" ? "active" : ""}
           >
             Pending
           </button>
           <button
-            onClick={handleCompleted}
+            onClick={() => handleStatus("completed")}
             className={selectedStatus === "completed" ? "active" : ""}
           >
             Completed

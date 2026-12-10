@@ -1,6 +1,6 @@
 import "./Sidebar.css";
 
-function Sidebar() {
+function Sidebar({ handleStatus, selectedStatus }) {
   return (
     <aside className="sideBar">
       <div className="brand">
@@ -9,9 +9,27 @@ function Sidebar() {
       </div>
       <nav>
         <p>WORKSPACE</p>
-        <button>All tasks</button>
-        <button>Pending</button>
-        <button>Completed</button>
+        <button
+          className={selectedStatus === "all" ? "active" : ""}
+          onClick={() => handleStatus("all")}
+          aria-pressed={selectedStatus === "all"}
+        >
+          All tasks
+        </button>
+        <button
+          className={selectedStatus === "pending" ? "active" : ""}
+          onClick={() => handleStatus("pending")}
+          aria-pressed={selectedStatus === "pending"}
+        >
+          Pending
+        </button>
+        <button
+          className={selectedStatus === "completed" ? "active" : ""}
+          onClick={() => handleStatus("completed")}
+          aria-pressed={selectedStatus === "completed"}
+        >
+          Completed
+        </button>
       </nav>
       <div className="workspace">
         <p>YOUR WORKSPACE</p>

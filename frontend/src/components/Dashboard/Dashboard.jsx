@@ -5,12 +5,16 @@ import TaskFilter from "../TaskFilter/TaskFilter";
 import TaskList from "../TaskList/TaskList";
 import React from "react";
 
-function Dashboard({ tasks, toggleTask, deleteTask, newTask, editTask }) {
+function Dashboard({
+  tasks,
+  toggleTask,
+  deleteTask,
+  newTask,
+  editTask,
+  selectedStatus,
+  handleStatus
+}) {
   const [keyword, setKeyWord] = React.useState("");
-  const [selectedStatus, setSelectedStatus] = React.useState("all");
-  function searchTask(event) {
-    setKeyWord(event.currentTarget.value);
-  }
   const lowerKeyword = keyword.toLocaleLowerCase();
   const filterList = tasks.filter(
     (task) =>
@@ -18,24 +22,17 @@ function Dashboard({ tasks, toggleTask, deleteTask, newTask, editTask }) {
       task.description.toLowerCase().includes(lowerKeyword),
   );
   let finalFilter = filterList;
-  if (selectedStatus === "all") {
-    finalFilter = filterList;
-  } else if (selectedStatus === "pending") {
+  if (selectedStatus === "pending") {
     finalFilter = filterList.filter((task) => task.isComplete === false);
   } else if (selectedStatus === "completed") {
     finalFilter = filterList.filter((task) => task.isComplete === true);
   }
+  function searchTask(event) {
+    setKeyWord(event.currentTarget.value);
+  }
+
   function handleClear() {
     setKeyWord("");
-  }
-  function handlePending() {
-    setSelectedStatus("pending");
-  }
-  function handleCompleted() {
-    setSelectedStatus("completed");
-  }
-  function handleAll() {
-    setSelectedStatus("all");
   }
   return (
     <div className="dashboard">
@@ -45,9 +42,7 @@ function Dashboard({ tasks, toggleTask, deleteTask, newTask, editTask }) {
         searchTask={searchTask}
         handleClear={handleClear}
         keyword={keyword}
-        handlePending={handlePending}
-        handleCompleted={handleCompleted}
-        handleAll={handleAll}
+        handleStatus={handleStatus}
         selectedStatus={selectedStatus}
       />
       <TaskList

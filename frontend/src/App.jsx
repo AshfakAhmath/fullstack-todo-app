@@ -10,7 +10,7 @@ function App() {
         id: nanoid(),
         title: "Build React components",
         description: "Create reusable UI components",
-        isComplete: false,
+        isComplete: true,
       },
       {
         id: nanoid(),
@@ -28,7 +28,7 @@ function App() {
         id: nanoid(),
         title: "Build REST API",
         description: "Implement CRUD operations",
-        isComplete: false,
+        isComplete: true,
       },
       {
         id: nanoid(),
@@ -79,15 +79,23 @@ function App() {
     );
   }
 
+  const [selectedStatus, setSelectedStatus] = React.useState("all");
+
+  function handleStatus(status) {
+    setSelectedStatus(status);
+  }
+
   return (
     <div className="app">
-      <Sidebar />
+      <Sidebar handleStatus={handleStatus} selectedStatus={selectedStatus} />
       <Dashboard
         tasks={tasks}
         toggleTask={toggleTask}
         deleteTask={deleteTask}
         newTask={newTask}
         editTask={editTask}
+        selectedStatus={selectedStatus}
+        handleStatus={handleStatus}
       />
     </div>
   );
